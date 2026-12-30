@@ -20,7 +20,8 @@ LABEL upstream="Daniel Oaks <daniel@danieloaks.net>,Daniel Thamdrup <dallemon@pr
 
 # Copy binaries and defaults/examples.
 COPY --from=build-env /go/bin/ergo /usr/bin/ergo
-COPY --from=build-env /go/src/github.com/ergochat/ergo/languages/ \
-                      /go/src/github.com/ergochat/ergo/default.yaml \
+COPY --from=build-env /go/src/github.com/ergochat/ergo/languages \
+                      /usr/share/ergo/languages
+COPY --from=build-env /go/src/github.com/ergochat/ergo/default.yaml \
                       /go/src/github.com/ergochat/ergo/ergo.motd \
                       /usr/share/ergo/
